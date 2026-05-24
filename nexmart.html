@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexMart – Electronics & Gadgets</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ─── NAVBAR ─── -->
+<nav>
+  <a class="nav-logo" onclick="showPage('home')">Nex<span>Mart</span></a>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')">Home</a></li>
+    <li><a onclick="showPage('products')">Products</a></li>
+    <li><a onclick="showPage('category')">Category</a></li>
+    <li><a onclick="showPage('about')">About Us</a></li>
+    <li><a onclick="showPage('contact')">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-search-bar">
+      <input type="text" id="navSearch" placeholder="Search gadgets..." onkeydown="if(event.key==='Enter')doSearch()">
+      <button onclick="doSearch()"><i class="fas fa-search"></i></button>
+    </div>
+    <button class="nav-icon" onclick="showPage('search')" title="Search"><i class="fas fa-search"></i></button>
+    <button class="nav-icon" onclick="showPage('cart')" title="Cart">
+      <i class="fas fa-shopping-cart"></i>
+      <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ─── HOME PAGE ─── -->
+<div class="page active" id="page-home">
+
+  <!-- Slider -->
+  <div class="slider-wrap">
+    <div class="slider" id="mainSlider">
+      <div class="slide slide-1">
+        <div class="slide-content">
+          <span class="slide-tag">🔥 Hot Deal</span>
+          <h1>Next-Gen Laptops Are Here</h1>
+          <p>Unleash productivity with the latest Intel Core Ultra processors. Performance that adapts to you.</p>
+          <div class="slide-btns">
+            <button class="btn btn-primary" onclick="showPage('products')"><i class="fas fa-shopping-bag"></i> Shop Now</button>
+            <button class="btn btn-outline" onclick="showPage('category')">Browse Categories</button>
+          </div>
+        </div>
+        <div class="slide-img-dec"><i class="fas fa-laptop"></i></div>
+      </div>
+      <div class="slide slide-2">
+        <div class="slide-content">
+          <span class="slide-tag">⚡ New Arrivals</span>
+          <h1>Smart Home Revolution</h1>
+          <p>Transform your living space with intelligent devices. Control everything with just your voice.</p>
+          <div class="slide-btns">
+            <button class="btn btn-primary" onclick="showPage('products')"><i class="fas fa-bolt"></i> Explore Now</button>
+            <button class="btn btn-outline" onclick="showPage('category')">See All</button>
+          </div>
+        </div>
+        <div class="slide-img-dec"><i class="fas fa-home"></i></div>
+      </div>
+      <div class="slide slide-3">
+        <div class="slide-content">
+          <span class="slide-tag">🎮 Gamer's Pick</span>
+          <h1>Level Up Your Game</h1>
+          <p>Pro-grade peripherals, immersive headsets, and blazing-fast controllers. Gear up for victory.</p>
+          <div class="slide-btns">
+            <button class="btn btn-primary" onclick="showPage('products')"><i class="fas fa-gamepad"></i> Shop Gaming</button>
+            <button class="btn btn-outline" onclick="showPage('category')">Browse All</button>
+          </div>
+        </div>
+        <div class="slide-img-dec"><i class="fas fa-gamepad"></i></div>
+      </div>
+    </div>
+    <button class="slider-arrow slider-prev" onclick="moveSlider(-1)"><i class="fas fa-chevron-left"></i></button>
+    <button class="slider-arrow slider-next" onclick="moveSlider(1)"><i class="fas fa-chevron-right"></i></button>
+    <div class="slider-dots" id="sliderDots"></div>
+  </div>
+
+  <!-- Shop by Category -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-tag">Browse</span>
+      <h2>Shop by Category</h2>
+      <p>Find exactly what you're looking for</p>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card" onclick="showPage('category')">
+        <div class="cat-card-bg cat-bg-1">💻</div>
+        <div class="cat-overlay"><div><h3>Laptops & PCs</h3><span>124 Products</span></div></div>
+      </div>
+      <div class="cat-card" onclick="showPage('category')">
+        <div class="cat-card-bg cat-bg-2">📱</div>
+        <div class="cat-overlay"><div><h3>Smartphones</h3><span>98 Products</span></div></div>
+      </div>
+      <div class="cat-card" onclick="showPage('category')">
+        <div class="cat-card-bg cat-bg-3">🎮</div>
+        <div class="cat-overlay"><div><h3>Gaming</h3><span>67 Products</span></div></div>
+      </div>
+      <div class="cat-card" onclick="showPage('category')">
+        <div class="cat-card-bg cat-bg-4">🔊</div>
+        <div class="cat-overlay"><div><h3>Audio</h3><span>55 Products</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest Products -->
+  <section class="section section-alt">
+    <div class="section-header">
+      <span class="section-tag">New In</span>
+      <h2>Latest Products</h2>
+      <p>Fresh arrivals from top brands</p>
+    </div>
+    <div class="product-grid" id="homeProductGrid"></div>
+  </section>
+
+  <!-- Features Strip -->
+  <div class="features-strip">
+    <div class="feature-item">
+      <div class="feature-icon"><i class="fas fa-shipping-fast"></i></div>
+      <div><h4>Free Shipping</h4><p>On orders over ₹999</p></div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+      <div><h4>Secure Payment</h4><p>100% protected checkout</p></div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon"><i class="fas fa-undo"></i></div>
+      <div><h4>Easy Returns</h4><p>30-day return policy</p></div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon"><i class="fas fa-headset"></i></div>
+      <div><h4>24/7 Support</h4><p>Always here to help</p></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="font-size:1.5rem;cursor:pointer" onclick="showPage('home')">Nex<span style="color:var(--green-light)">Mart</span></div>
+        <p>Your one-stop destination for the latest electronics, gadgets, and tech accessories. Quality guaranteed, deals daily.</p>
+        <div class="footer-socials">
+          <a class="footer-social"><i class="fab fa-facebook-f"></i></a>
+          <a class="footer-social"><i class="fab fa-twitter"></i></a>
+          <a class="footer-social"><i class="fab fa-instagram"></i></a>
+          <a class="footer-social"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a onclick="showPage('home')">Home</a></li>
+          <li><a onclick="showPage('products')">Products</a></li>
+          <li><a onclick="showPage('category')">Categories</a></li>
+          <li><a onclick="showPage('about')">About Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Customer</h4>
+        <ul class="footer-links">
+          <li><a onclick="showPage('cart')">My Cart</a></li>
+          <li><a onclick="showPage('checkout')">Checkout</a></li>
+          <li><a onclick="showPage('contact')">Contact Us</a></li>
+          <li><a>Track Order</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul class="footer-links">
+          <li><a><i class="fas fa-map-marker-alt"></i> Lucknow, UP, India</a></li>
+          <li><a><i class="fas fa-envelope"></i> hello@nexmart.in</a></li>
+          <li><a><i class="fas fa-phone"></i> +91 98765 43210</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 NexMart. All rights reserved.</p>
+      <p>Made with ❤️ for your Internship Project</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ─── PRODUCTS PAGE ─── -->
+<div class="page" id="page-products">
+  <div class="page-header">
+    <h1>All Products</h1>
+    <div class="breadcrumb"><span onclick="showPage('home')" style="cursor:pointer">Home</span><i class="fas fa-chevron-right"></i><span class="active">Products</span></div>
+  </div>
+  <div class="products-layout">
+    <aside class="sidebar">
+      <h3><i class="fas fa-sliders-h" style="color:var(--green);margin-right:8px"></i>Filters</h3>
+      <div class="filter-group">
+        <h4>Category</h4>
+        <div class="filter-option"><input type="checkbox" id="f1" checked><label for="f1">Laptops & PCs</label></div>
+        <div class="filter-option"><input type="checkbox" id="f2" checked><label for="f2">Smartphones</label></div>
+        <div class="filter-option"><input type="checkbox" id="f3" checked><label for="f3">Gaming</label></div>
+        <div class="filter-option"><input type="checkbox" id="f4" checked><label for="f4">Audio</label></div>
+        <div class="filter-option"><input type="checkbox" id="f5" checked><label for="f5">Smart Home</label></div>
+      </div>
+      <div class="filter-group">
+        <h4>Price Range</h4>
+        <input type="range" class="price-range" min="0" max="200000" value="200000" id="priceRange" oninput="updatePriceLabel(this.value)">
+        <div class="price-labels"><span>₹0</span><span id="priceLabel">₹2,00,000</span></div>
+      </div>
+      <div class="filter-group">
+        <h4>Rating</h4>
+        <div class="filter-option"><input type="checkbox" id="r4" checked><label for="r4">⭐⭐⭐⭐⭐ 4.5+</label></div>
+        <div class="filter-option"><input type="checkbox" id="r3" checked><label for="r3">⭐⭐⭐⭐ 4.0+</label></div>
+        <div class="filter-option"><input type="checkbox" id="r2" checked><label for="r2">⭐⭐⭐ 3.0+</label></div>
+      </div>
+      <button class="btn-cart" style="width:100%;justify-content:center;padding:12px" onclick="filterProducts()"><i class="fas fa-filter"></i> Apply Filters</button>
+    </aside>
+    <div>
+      <div class="products-header">
+        <h2>Showing <span id="productCount">10</span> Products</h2>
+        <select class="sort-select" onchange="sortProducts(this.value)">
+          <option value="default">Sort by: Default</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+          <option value="newest">Newest</option>
+        </select>
+      </div>
+      <div class="product-grid" id="productsGrid"></div>
+    </div>
+  </div>
+  <footer style="margin-top:40px">
+    <div class="footer-bottom" style="border:none"><p>© 2025 NexMart. All rights reserved.</p></div>
+  </footer>
+</div>
+
+<!-- ─── PRODUCT VIEW PAGE ─── -->
+<div class="page" id="page-productview">
+  <div class="page-header">
+    <h1 id="pvTitle">Product Details</h1>
+    <div class="breadcrumb"><span onclick="showPage('home')" style="cursor:pointer">Home</span><i class="fas fa-chevron-right"></i><span onclick="showPage('products')" style="cursor:pointer">Products</span><i class="fas fa-chevron-right"></i><span class="active" id="pvBreadTitle">Product</span></div>
+  </div>
+  <div class="product-view-layout">
+    <div class="product-view-imgs">
+      <div class="product-view-main" id="pvMainImg">💻</div>
+      <div class="product-view-thumbs">
+        <div class="thumb active" onclick="selectThumb(this,'💻')">💻</div>
+        <div class="thumb" onclick="selectThumb(this,'🖥️')">🖥️</div>
+        <div class="thumb" onclick="selectThumb(this,'⌨️')">⌨️</div>
+        <div class="thumb" onclick="selectThumb(this,'🖱️')">🖱️</div>
+      </div>
+    </div>
+    <div class="product-view-info">
+      <div class="product-cat" id="pvCat">Laptops & PCs</div>
+      <h1 id="pvName">Product Name</h1>
+      <div class="rating-row">
+        <div class="stars-lg" id="pvStars">★★★★★</div>
+        <span class="rating-count" id="pvRating">4.8 (124 reviews)</span>
+        <span style="color:var(--green);font-size:.8rem;font-weight:600"><i class="fas fa-check-circle"></i> In Stock</span>
+      </div>
+      <div class="price-block">
+        <span class="price-main" id="pvPrice">₹0</span>
+        <span class="price-original" id="pvOldPrice">₹0</span>
+        <span class="price-save" id="pvSave"></span>
+      </div>
+      <p class="product-desc" id="pvDesc">Loading product details...</p>
+      <div class="qty-row">
+        <label style="font-weight:600;font-size:.87rem">Quantity:</label>
+        <div class="qty-control">
+          <button class="qty-btn" onclick="changeQty(-1)"><i class="fas fa-minus"></i></button>
+          <input type="number" class="qty-input" id="pvQty" value="1" min="1" max="99">
+          <button class="qty-btn" onclick="changeQty(1)"><i class="fas fa-plus"></i></button>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <button class="btn-add-cart" id="pvAddToCart"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+        <button class="btn-wishlist-lg"><i class="fas fa-heart"></i> Wishlist</button>
+        <button class="btn-wishlist-lg" onclick="showPage('checkout')"><i class="fas fa-bolt"></i> Buy Now</button>
+      </div>
+      <div class="product-specs">
+        <h4><i class="fas fa-info-circle" style="color:var(--green);margin-right:6px"></i>Specifications</h4>
+        <div id="pvSpecs"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Related Products -->
+  <section class="section section-alt">
+    <div class="section-header"><span class="section-tag">You May Like</span><h2>Related Products</h2></div>
+    <div class="product-grid" id="relatedProducts"></div>
+  </section>
+
+  <footer style="margin-top:0">
+    <div class="footer-bottom" style="border:none"><p>© 2025 NexMart. All rights reserved.</p></div>
+  </footer>
+</div>
+
+<!-- ─── CATEGORY PAGE ─── -->
+<div class="page" id="page-category">
+  <div class="page-header">
+    <h1>All Categories</h1>
+    <div class="breadcrumb"><span onclick="showPage('home')" style="cursor:pointer">Home</span><i class="fas fa-chevron-right"></i><span class="active">Category</span></div>
+  </div>
+  <div class="cat-page-grid">
+    <div class="cat-page-card" onclick="showPage('products')">
+      <div class="cat-page-img cat-bg-1">💻</div>
+      <div class="cat-page-info"><h3>Laptops & PCs</h3><p>From ultrabooks to gaming rigs, find the perfect computing machine for work or play.</p><span class="cat-count"><i class="fas fa-box"></i> 124 Products</span></div>
+    </div>
+    <div class="cat-page-card" onclick="showPage('products')">
+      <div class="cat-page-img cat-bg-2">📱</div>
+      <div class="cat-page-info"><h3>Smartphones</h3><p>Flagship and budget phones from Samsung, Apple, OnePlus, and more.</p><span class="cat-count"><i class="fas fa-box"></i> 98 Products</span></div>
+    </div>
+    <div class="cat-page-card" onclick="showPage('products')">
+      <div class="cat-page-img cat-bg-3">🎮</div>
+      <div class="cat-page-info"><h3>Gaming</h3><p>Consoles, controllers, headsets, and accessories for every gamer.</p><span class="cat-count"><i class="fas fa-box"></i> 67 Products</span></div>
+    </div>
+    <div class="cat-page-card" onclick="showPage('products')">
+      <div class="cat-page-img cat-bg-4">🔊</div>
+      <div class="cat-page-info"><h3>Audio</h3><p>Premium headphones, earbuds, and speakers for audiophiles.</p><span class="cat-count"><i class="fas fa-box"></i> 55 Products</span></div>
+    </div>
+    <div class="cat-page-card" onclick="showPage('products')">
+      <div class="cat-page-img" style="background:linear-gradient(135deg,#0c4a6e,#0284c7)">🏠</div>
+      <div class="cat-page-info"><h3>Smart Home</h3><p>Smart bulbs, speakers, security cameras and automation devices.</p><span class="cat-count"><i class="fas fa-box"></i> 43 Products</span></div>
+    </div>
+    <div class="cat-page-card" onclick="showPage('products')">
+      <div class="cat-page-img" style="background:linear-gradient(135deg,#4a1942,#be185d)">⌚</div>
+      <div class="cat-page-info"><h3>Wearables</h3><p>Smartwatches, fitness bands and health trackers.</p><span class="cat-count"><i class="fas fa-box"></i> 36 Products</span></div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-bottom" style="border:none"><p>© 2025 NexMart. All rights reserved.</p></div>
+  </footer>
+</div>
+
+<!-- ─── CART PAGE ─── -->
+<div class="page" id="page-cart">
+  <div class="page-header">
+    <h1>Shopping Cart</h1>
+    <div class="breadcrumb"><span onclick="showPage('home')" style="cursor:pointer">Home</span><i class="fas fa-chevron-right"></i><span class="active">Cart</span></div>
+  </div>
+  <div class="cart-layout">
+    <div>
+      <div class="cart-table">
+        <div class="cart-table-head"><span>Product</span><span>Price</span><span>Quantity</span><span>Total</span><span></span></div>
+        <div id="cartItems"></div>
+      </div>
+      <div id="emptyCart" style="display:none;text-align:center;padding:60px">
+        <i class="fas fa-shopping-cart" style="font-size:3rem;color:var(--gray-200);display:block;margin-bottom:16px"></i>
+        <h3 style="color:var(--gray-400);font-weight:600">Your cart is empty</h3>
+        <button class="btn btn-primary" style="margin-top:20px" onclick="showPage('products')">Continue Shopping</button>
+      </div>
+    </div>
+    <div class="cart-summary">
+      <h3>Order Summary</h3>
+      <div class="summary-row"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
+      <div class="summary-row"><span>Shipping</span><span style="color:var(--green)">Free</span></div>
+      <div class="summary-row"><span>Tax (18% GST)</span><span id="cartTax">₹0</span></div>
+      <hr class="summary-divider">
+      <div class="summary-total"><span>Total</span><span id="cartTotal">₹0</span></div>
+      <button class="btn-checkout" onclick="showPage('checkout')"><i class="fas fa-lock"></i> Proceed to Checkout</button>
+      <button class="btn-outline" style="width:100%;margin-top:10px;padding:12px;text-align:center;border-radius:10px;border:2px solid var(--gray-200);background:white;cursor:pointer;font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem" onclick="showPage('products')">Continue Shopping</button>
+    </div>
+  </div>
+  <footer style="margin-top:40px">
+    <div class="footer-bottom" style="border:none"><p>© 2025 NexMart. All rights reserved.</p></div>
+  </footer>
+</div>
+
+<!-- ─── CHECKOUT PAGE ─── -->
+<div class="page" id="page-checkout">
+  <div class="page-header">
+    <h1>Checkout</h1>
+    <div class="breadcrumb"><span onclick="showPage('home')" style="cursor:pointer">Home</span><i class="fas fa-chevron-right"></i><span onclick="showPage('cart')" style="cursor:pointer">Cart</span><i class="fas fa-chevron-right"></i><span class="active">Checkout</span></div>
+  </div>
+  <div class="checkout-layout">
+    <div>
+      <div class="checkout-form-box">
+        <h3><i class="fas fa-map-marker-alt" style="color:var(--green)"></i> Shipping Information</h3>
+        <div class="form-row">
+          <div class="form-group"><label>First Name *</label><input type="text" id="chkFirst" placeholder="Rahul"></div>
+          <div class="form-group"><label>Last Name *</label><input type="text" id="chkLast" placeholder="Sharma"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Email Address *</label><input type="email" id="chkEmail" placeholder="rahul@email.com"></div>
+          <div class="form-group"><label>Phone Number *</label><input type="tel" id="chkPhone" placeholder="+91 98765 43210"></div>
+        </div>
+        <div class="form-group"><label>Street Address *</label><input type="text" id="chkAddr" placeholder="123, MG Road, Hazratganj"></div>
+        <div class="form-row">
+          <div class="form-group"><label>City *</label><input type="text" id="chkCity" placeholder="Lucknow"></div>
+          <div class="form-group"><label>State *</label>
+            <select id="chkState"><option>Uttar Pradesh</option><option>Delhi</option><option>Maharashtra</option><option>Karnataka</option><option>Tamil Nadu</option></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>PIN Code *</label><input type="text" id="chkPin" placeholder="226001"></div>
+          <div class="form-group"><label>Country</label><input type="text" value="India" readonly style="background:var(--gray-50)"></div>
+        </div>
+      </div>
+      <div class="checkout-form-box" style="margin-top:24px">
+        <h3><i class="fas fa-credit-card" style="color:var(--green)"></i> Payment Method</h3>
+        <div class="payment-methods">
+          <div class="payment-opt active" onclick="selectPayment(this)"><i class="fas fa-university"></i>Net Banking</div>
+          <div class="payment-opt" onclick="selectPayment(this)"><i class="fab fa-cc-mastercard"></i>Card</div>
+          <div class="payment-opt" onclick="selectPayment(this)"><i class="fas fa-qrcode"></i>UPI</div>
+          <div class="payment-opt" onclick="selectPayment(this)"><i class="fas fa-money-bill"></i>COD</div>
+        </div>
+        <div style="margin-top:28px">
+          <button class="btn-checkout" onclick="placeOrder()"><i class="fas fa-shield-alt"></i> Place Order Securely</button>
+        </div>
+      </div>
+    </div>
+    <div class="checkout-summary-box">
+      <h3>Order Summary</h3>
+      <div id="checkoutItems"></div>
+      <hr style="border-color:var(--gray-200);margin:16px 0">
+      <div class="summary-row"><span>Subtotal</span><span id="coSubtotal">₹0</span></div>
+      <div class="summary-row"><span>Shipping</span><span style="color:var(--green)">Free</span></div>
+      <div class="summary-row"><span>GST (18%)</span><span id="coTax">₹0</span></div>
+      <hr class="summary-divider">
+      <div class="summary-total"><span>Total</span><span id="coTotal">₹0</span></div>
+      <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+        <span style="background:var(--green-pale);color:var(--green-dark);padding:4px 12px;border-radius:6px;font-size:.75rem;font-weight:700"><i class="fas fa-shield-alt"></i> SSL Secure</span>
+        <span style="background:var(--green-pale);color:var(--green-dark);padding:4px 12px;border-radius:6px;font-size:.75rem;font-weight:700"><i class="fas fa-undo"></i> 30-Day Return</span>
+      </div>
+    </div>
+  </div>
+  <footer style="margin-top:40px">
+    <div class="footer-bottom" style="border:none"><p>© 2025 NexMart. All rights reserved.</p></div>
+  </footer>
+</div>
+
+<!-- ─── ORDER CONFIRMATION PAGE ─── -->
+<div class="page" id="page-orderconfirm">
+  <div class="order-confirm-page">
+    <div class="order-success-icon"><i class="fas fa-check"></i></div>
+    <h1>Order Confirmed! 🎉</h1>
+    <p>Thank you for shopping with NexMart. Your order has been placed successfully and will be delivered soon.</p>
+    <div class="order-details-box">
+      <div class="order-detail-row"><span>Order Number</span><span id="ocOrderNo" style="color:var(--green);font-family:'Syne',sans-serif">#NX-00000</span></div>
+      <div class="order-detail-row"><span>Status</span><span><span class="status-badge"><i class="fas fa-circle" style="font-size:.5rem"></i> Confirmed</span></span></div>
+      <div class="order-detail-row"><span>Estimated Delivery</span><span id="ocDelivery">3–5 Business Days</span></div>
+      <div class="order-detail-row"><span>Payment Method</span><span id="ocPayment">Net Banking</span></div>
+      <div class="order-detail-row"><span>Order Total</span><span id="ocTotal" style="color:var(--green-dark);font-size:1.1rem">₹0</span></div>
+    </div>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="showPage('home')"><i class="fas fa-home"></i> Continue Shopping</button>
+      <button class="btn btn-outline" style="color:var(--text);border-color:var(--gray-200)" onclick="window.print()"><i class="fas fa-print"></i> Print Receipt</button>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-bottom" style="border:none"><p>© 2025 NexMart. All rights reserved.</p></div>
+  </footer>
+</div>
+
+<!-- ─── ABOUT PAGE ─── -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <div class="about-hero-text">
+      <span class="section-tag" style="background:rgba(255,255,255,.15);color:rgba(255,255,255,.8)">Our Story</span>
+      <h1 style="margin-top:12px">Powering India's Tech Future</h1>
+      <p>NexMart was founded in 2020 with a simple mission: make premium electronics accessible to everyone. From Lucknow to the nation, we've served over 5 lakh happy customers with genuine products and unbeatable service.</p>
+      <button class="btn btn-primary" style="margin-top:24px" onclick="showPage('products')"><i class="fas fa-shopping-bag"></i> Shop Now</button>
+    </div>
+    <div class="about-hero-img">🏪</div>
+  </div>
+
+  <div class="about-features">
+    <div class="about-feat-card">
+      <div class="about-feat-icon">🏆</div>
+      <h3>Award Winning</h3>
+      <p>Recognized as India's Best E-Commerce platform for Electronics in 2023 by TechAwards India.</p>
+    </div>
+    <div class="about-feat-card">
+      <div class="about-feat-icon">✅</div>
+      <h3>100% Genuine Products</h3>
+      <p>All products are sourced directly from authorized distributors and come with official warranty.</p>
+    </div>
+    <div class="about-feat-card">
+      <div class="about-feat-icon">🚀</div>
+      <h3>Fast Delivery</h3>
+      <p>Same-day delivery in Lucknow, 2-day delivery across UP, and 3-5 days pan-India.</p>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <section class="section section-alt">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center">
+      <div><div style="font-size:2.5rem;font-weight:800;color:var(--green);font-family:'Syne',sans-serif">5L+</div><p style="color:var(--gray-600);font-size:.9rem">Happy Customers</p></div>
+      <div><div style="font-size:2.5rem;font-weight:800;color:var(--green);font-family:'Syne',sans-serif">2000+</div><p style="color:var(--gray-600);font-size:.9rem">Products Listed</p></div>
+      <div><div style="font-size:2.5rem;font-weight:800;color:var(--green);font-family:'Syne',sans-serif">50+</div><p style="color:var(--gray-600);font-size:.9rem">Top Brands</p></div>
+      <div><div style="font-size:2.5rem;font-weight:800;color:var(--green);font-family:'Syne',sans-serif">4.8★</div><p style="color:var(--gray-600);font-size:.9rem">Average Rating</p></div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials">
+    <div class="section-header"><span class="section-tag">Reviews</span><h2>What Our Customers Say</h2></div>
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"Ordered a laptop and it arrived in perfect condition the next day. Price was unbeatable and the packaging was excellent!"</p>
+        <div class="test-user"><div class="test-avatar">R</div><div class="test-user-info"><p>Rahul Verma</p><span>Lucknow, UP</span></div></div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"Best online electronics store I've used. Genuine products, easy returns, and amazing customer support. Highly recommended!"</p>
+        <div class="test-user"><div class="test-avatar">P</div><div class="test-user-info"><p>Priya Singh</p><span>Delhi</span></div></div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★☆</div>
+        <p class="test-text">"Great selection of gaming accessories. Found the exact headset I was looking for at a much better price than other sites."</p>
+        <div class="test-user"><div class="test-avatar">A</div><div class="test-user-info"><p>Arjun Mehta</p><span>Mumbai, MH</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="nav-logo" style="font-size:1.5rem">Nex<span style="color:var(--green-light)">Mart</span></div><p>Your one-stop destination for electronics.</p></div>
+      <div class="footer-col"><h4>Quick Links</h4><ul class="footer-links"><li><a onclick="showPage('home')">Home</a></li><li><a onclick="showPage('products')">Products</a></li><li><a onclick="showPage('contact')">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul class="footer-links"><li><a>hello@nexmart.in</a></li><li><a>+91 98765 43210</a></li></ul></div>
+      <div class="footer-col"><h4>Follow Us</h4><div class="footer-socials" style="margin-top:0"><a class="footer-social"><i class="fab fa-instagram"></i></a><a class="footer-social"><i class="fab fa-twitter"></i></a><a class="footer-social"><i class="fab fa-youtube"></i></a></div></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 NexMart. All rights reserved.</p></div>
+  </footer>
+</div>
+
+<!-- ─── CONTACT PAGE ─── -->
+<div class="page" id="page-contact">
+  <div class="page-header">
+    <h1>Contact Us</h1>
+    <div class="breadcrumb"><span onclick="showPage('home')" style="cursor:pointer">Home</span><i class="fas fa-chevron-right"></i><span class="active">Contact</span></div>
+  </div>
+  <div class="contact-layout">
+    <div class="contact-info-box">
+      <h2>Get in Touch</h2>
+      <p>We're here to help! Reach out to us for any queries, support, or feedback. Our team typically responds within 24 hours.</p>
+      <div class="contact-item">
+        <div class="contact-item-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <div><h4>Our Address</h4><p>123, Hazratganj, Lucknow<br>Uttar Pradesh – 226001</p></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
+        <div><h4>Email</h4><p>hello@nexmart.in<br>support@nexmart.in</p></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon"><i class="fas fa-phone"></i></div>
+        <div><h4>Phone</h4><p>+91 98765 43210<br>Mon–Sat: 9AM–8PM</p></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon"><i class="fas fa-clock"></i></div>
+        <div><h4>Business Hours</h4><p>Mon – Fri: 9:00 AM – 8:00 PM<br>Sat: 10:00 AM – 6:00 PM</p></div>
+      </div>
+    </div>
+    <div class="contact-form-box">
+      <h2>Send a Message</h2>
+      <p>Fill out the form below and we'll get back to you shortly.</p>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name *</label>
+          <input type="text" id="ctName" placeholder="Full Name">
+          <div class="error-msg" id="ctNameErr">Name is required.</div>
+        </div>
+        <div class="form-group">
+          <label>Email Address *</label>
+          <input type="email" id="ctEmail" placeholder="your@email.com">
+          <div class="error-msg" id="ctEmailErr">Enter a valid email.</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Subject *</label>
+        <input type="text" id="ctSubject" placeholder="Order inquiry, Product question...">
+        <div class="error-msg" id="ctSubjectErr">Subject is required.</div>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" id="ctPhone" placeholder="+91 XXXXX XXXXX">
+      </div>
+      <div class="form-group">
+        <label>Message *</label>
+        <textarea id="ctMessage" rows="5" placeholder="Describe your query in detail..."></textarea>
+        <div class="error-msg" id="ctMessageErr">Message is required (min 20 chars).</div>
+      </div>
+      <button class="btn-checkout" onclick="submitContact()"><i class="fas fa-paper-plane"></i> Send Message</button>
+    </div>
+  </div>
+  <footer style="margin-top:0">
+    <div class="footer-bottom" style="border:none"><p>© 2025 NexMart. All rights reserved.</p></div>
+  </footer>
+</div>
+
+<!-- ─── SEARCH PAGE ─── -->
+<div class="page" id="page-search">
+  <div class="page-header">
+    <h1>Search Products</h1>
+    <div class="breadcrumb"><span onclick="showPage('home')" style="cursor:pointer">Home</span><i class="fas fa-chevron-right"></i><span class="active">Search</span></div>
+  </div>
+  <div class="search-page-wrap">
+    <div class="search-big">
+      <input type="text" id="searchInput" placeholder="Search for laptops, phones, headphones...">
+      <button onclick="doSearch()"><i class="fas fa-search"></i></button>
+    </div>
+    <div id="searchResultsInfo" class="search-results-info" style="display:none"></div>
+    <div id="noResults" class="no-results" style="display:none">
+      <i class="fas fa-search-minus"></i>
+      <h3 style="color:var(--gray-400);font-weight:600;margin-bottom:8px">No results found</h3>
+      <p>Try different keywords or <a onclick="showPage('products')" style="color:var(--green);cursor:pointer;font-weight:600">browse all products</a>.</p>
+    </div>
+    <div class="product-grid" id="searchResultsGrid"></div>
+    <div style="text-align:center;margin-top:40px;color:var(--gray-400)"><p>Try searching: "laptop", "phone", "headphone", "gaming"</p></div>
+  </div>
+  <footer>
+    <div class="footer-bottom" style="border:none"><p>© 2025 NexMart. All rights reserved.</p></div>
+  </footer>
+</div>
+
+<!-- ─── SCROLL TO TOP ─── -->
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
+
+<!-- ─── TOAST ─── -->
+<div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toastMsg">Added to cart!</span></div>
+<div class="success-toast" id="successToast"><i class="fas fa-check-circle"></i><span id="successToastMsg">Message sent!</span></div>
+
+<script src="app.js"></script>
+</body>
+</html>
